@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>동화약품</title>
+    <script src="js/script.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_paperlogy@1.0/Paperlogy.css">
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+            width: 1920px;
+            height: 3899px;
+            font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+            color: #111;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        a{
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul{
+            list-style: none;
+        }
+
+        img{
+            width: 100%;
+            display: block;
+        }
+
+        .header{
+            position: sticky;
+            top: 0;
+            background-color: #0f91cb;
+            color: #fff;
+            z-index: 100;
+        }
+
+        .header-inner{
+            position: relative; /* 기준 */
+            max-width: 1500px;
+            margin: 0 auto;
+            height: 64px;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        } /* 기준 박스 */
+
+        .header-right{
+            margin-left: 24px;
+        }
+
+        .logo{
+            position: absolute;
+            left: 24px;
+            top: 50%;
+            transform: translateY(-50%);
+        } /* 로고 왼쪽 */
+
+        .logo img{
+            height: 32px;
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 24px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+        } /* 돋보기 오른쪽 */
+
+        .gnb{
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        } /* 메뉴 가운데 고정 */
+
+        .gnb ul{
+            display: flex;
+            gap: 32px;
+        }
+        /* 글자 정렬 & 자간 */
+        .gnb a{
+            color: #fff;
+            text-decoration: none;
+            padding: 0 18px;
+            font-size: 15px;
+            transition: color 0.2s ease;
+        }
+
+        .gnb li{
+            width: 100px;
+            display: flex;
+            align-items: center;
+        }
+
+        .gnb a:hover{
+            color: #eeff00;
+        }
+
+        .gnb a.active{
+            color: #eeff00;
+            font-weight: 600;
+        }
+
+        .sub-visual{
+            width: 100%;
+        }
+
+        .sub-section{
+            width: 100%;
+        }
+
+        .footer {
+            background-color: #2d2f3b;
+        }
+
+        .footer img{
+            width: 100%;
+            display: block;
+        }
+        </style>
+    </head>
+<body>
+    <header class="header">
+        <div class="header-inner">
+    
+        <h1 class="logo">
+        <a href="index.html">
+        <img src="images/logo.png" alt="동화약품">
+        </a>
+        </h1>
+
+        <nav class="gnb">
+        <ul>
+            <li><a href="index.html">기업소개</a></li>
+            <li><a href="index.html">제품정보</a></li>
+            <li><a href="index.html">연구소개</a></li>
+            <li><a href="index.html">채용정보</a></li>
+            <li><a href="index.html">홍보</a></li>
+            <li><a href="index.html">투자정보</a></li>
+            <li><a href="index.html">고객센터</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-right">
+        <button class="search-btn" aria-label="검색">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+        <circle cx="11" cy="11" r="7" stroke="white" stroke-width="2"/>
+        <line x1="16.5" y1="16.5" x2="22" y2="22" stroke="white" stroke-width="2"/>
+        </svg>
+        </button>
+
+    </div>
+    </header>
+
+    <main>
+
+    <section class="main-section">
+        <img src="images/서브_02.jpg" alt="인사말">
+    </section>
+
+    <section class="main-section">
+        <img src="images/서브_3.png" alt="연혁">
+    </section>
+
+    <section class="main-section">
+            <img src="images/서브_04.jpg" alt="광고북">
+        </div>
+    </section>
+
+            </main>
+
+            <footer>
+                <img src="images/서브_05.jpg" alt="동화약품">
+            </footer>
+</body>
+</html>

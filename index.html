@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>동화약품</title>
+    <script src="js/script.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_paperlogy@1.0/Paperlogy.css">
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+            width: 1920px;
+            font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+            color: #111;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        a{
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul{
+            list-style: none;
+        }
+
+        img{
+            width: 100%;
+            display: block;
+        }
+
+        .header{
+            position: sticky;
+            top: 0;
+            background-color: #0f91cb;
+            color: #fff;
+            z-index: 100;
+        }
+
+        .header-inner{
+            position: relative; /* 기준 */
+            max-width: 1500px;
+            margin: 0 auto;
+            height: 64px;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        } /* 기준 박스 */
+
+        .header-right{
+            margin-left: 24px;
+        }
+
+        .logo{
+            position: absolute;
+            left: 24px;
+            top: 50%;
+            transform: translateY(-50%);
+        } /* 로고 왼쪽 */
+
+        .logo img{
+            height: 32px;
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 24px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+        } /* 돋보기 오른쪽 */
+
+        .gnb{
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        } /* 메뉴 가운데 고정 */
+
+        .gnb ul{
+            display: flex;
+            gap: 32px;
+        }
+        /* 글자 정렬 & 자간 */
+        .gnb a{
+            color: #fff;
+            text-decoration: none;
+            padding: 0 18px;
+            font-size: 15px;
+            transition: color 0.2s ease;
+        }
+
+        .gnb li{
+            width: 100px;
+            display: flex;
+            align-items: center;
+        }
+
+        .gnb a:hover{
+            color: #eeff00;
+        }
+
+        .gnb a.active{
+            color: #eeff00;
+            font-weight: 600;
+        }
+
+        .hero{
+            height: 840px;
+            background-image: url(images/gogag-hwan-yag-baeyeol.jpg);
+            background-position: bottom;
+            background-repeat: no-repeat;
+            background-size: cover;
+            position: relative;
+        }
+
+        .hero-inner{
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-content{
+            text-align: center;
+        }
+
+        .hero h2{
+            font-family: "paperlogy", sans-serif;
+            font-size: 64px;
+            font-weight: 600; /* 제목 */
+            margin-bottom: 16px;
+        }
+
+        .hero p{
+            font-family: "paperlogy", sans-serif;
+            font-size: 25px;
+            font-weight: 400; /* 본문 */
+            line-height: 1.6;
+        }
+
+        .hero::after{
+            content: "";
+            position: absolute;
+            inset: 0;
+        }
+
+        .main-visual{
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .main-visual img{
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        .main-visual{
+            width: 100%;
+        }
+
+        .main-visual img{
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .research{
+            width: 100%;
+        }
+
+        .research-content {
+            position: relative;
+            width: 100%;
+            max-width: 1920px;
+            margin: 0 auto;
+        }
+
+        .research-content>img{
+            width: 100%;
+            display: block;
+        }
+
+        .search-overlay{
+            position: absolute;
+            bottom: 12.3%;      /* 이미지 하단에서부터의 거리 (%) */
+            right: 17%;        /* 이미지 오른쪽에서부터의 거리 (%) */
+            width: 33.5%;         /* 이미지 속 검색창 칸 너비 비율 */
+            height: 10%;         /* 이미지 속 검색창 칸 높이 비율 */
+
+            display: flex;
+            align-items: center;
+            z-index: 999;
+
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .search-overlay input{
+            width: 88%;
+            height: 100%;
+            background: none;
+            border: none;
+            outline: none;
+
+            padding-left: 1.5vw;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 500;
+            caret-color: #fff; /* 클릭 시 나타나는 흰색 막대기 커서 */
+        }
+
+        .search-btn{
+            width: 15%;
+            height: 100%;
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .search-btn img{
+            width: 20px;
+            height: 20px;   
+            display: block;
+        }
+
+        .footer {
+            height: 229px;
+            background-color: #2d2f3b;
+            color: #fff;
+            text-align: center;
+            padding: 24px;
+            font-size: 12px;
+        }
+
+        /* Header (상단 네비)
+        Hero Section (메인 비주얼)
+        Popular Product (인기상품 슬라이드)
+        New Product (신제품 카드 리스트)
+        News (뉴스 영역)
+        Research Overview (연구 섹션)
+        Footer */
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-inner">
+    
+        <h1 class="logo">
+        <a href="index.html">
+        <img src="images/logo.png" alt="동화약품">
+        </a>
+        </h1>
+
+        <nav class="gnb">
+        <ul>
+            <li><a href="sub.html">기업소개</a></li>
+            <li><a href="sub.html">제품정보</a></li>
+            <li><a href="sub.html">연구소개</a></li>
+            <li><a href="sub.html">채용정보</a></li>
+            <li><a href="sub.html">홍보</a></li>
+            <li><a href="sub.html">투자정보</a></li>
+            <li><a href="sub.html">고객센터</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-right">
+        <button class="search-btn" aria-label="검색">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+        <circle cx="11" cy="11" r="7" stroke="white" stroke-width="2"/>
+        <line x1="16.5" y1="16.5" x2="22" y2="22" stroke="white" stroke-width="2"/>
+        </svg>
+        </button>
+
+    </div>
+    </header>
+
+    <main>
+
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-content">
+            <h2>Healing Science,<br />Inspired by Tradition</h2>
+            <p>
+            동화약품은 사람을 향한 마음으로 건강을 지키는 약속을 이어갑니다.
+            </p>
+            </div>
+        </div>
+    </section>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+
+    <section class="main-visual">
+        <img src="images/메인_03.jpg" alt="인기상품">
+    </section>
+
+    <section class="main-visual">
+        <img src="images/메인_04.jpg" alt="신제품">
+    </section>
+
+    <section class="research">
+        <div class="research-content">
+            <img src="images/research_full.png" alt="연구 개요 전체">
+                
+        <div class="search-overlay">
+            <input type="text" placeholder="동화제약 검색">
+            <button type="submit" class="search-btn">
+                <img src="images/search.png" alt="돋보기">
+            </button>
+            </div>
+        </div>
+    </section>
+
+            </main>
+
+            <footer>
+                <img src="images/메인_06.jpg" alt="동화약품">
+            </footer>
+</body>
+</html>
